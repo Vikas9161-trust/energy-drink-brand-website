@@ -1,3 +1,4 @@
+'use client';
 import Navbar from '../../components/Navbar';
 import Footer from '../../components/Footer';
 import styles from './contact.module.css';
@@ -42,8 +43,51 @@ export default function Contact() {
                         <p className={styles.subText}>Sign up for exclusive drops, event invites, and heavy metal news.</p>
 
                         <div className={styles.newsletterBox}>
-                            <input type="email" placeholder="ENTER YOUR EMAIL" className={styles.newsletterInput} />
-                            <button className={styles.newsletterBtn}>SUBSCRIBE</button>
+                            <input
+                                type="email"
+                                placeholder="ENTER YOUR EMAIL"
+                                className={styles.newsletterInput}
+                                onKeyDown={async (e) => {
+                                    if (e.key === 'Enter') {
+                                        const email = e.currentTarget.value;
+                                        if (!email) return;
+                                        try {
+                                            const res = await fetch('/api/subscribe', {
+                                                method: 'POST',
+                                                headers: { 'Content-Type': 'application/json' },
+                                                body: JSON.stringify({ email })
+                                            });
+                                            const data = await res.json();
+                                            alert(data.message);
+                                            if (res.ok) e.currentTarget.value = '';
+                                        } catch (err) {
+                                            alert('Failed to subscribe.');
+                                        }
+                                    }
+                                }}
+                            />
+                            <button
+                                className={styles.newsletterBtn}
+                                onClick={async (e) => {
+                                    const input = e.currentTarget.previousElementSibling as HTMLInputElement;
+                                    const email = input.value;
+                                    if (!email) return;
+                                    try {
+                                        const res = await fetch('/api/subscribe', {
+                                            method: 'POST',
+                                            headers: { 'Content-Type': 'application/json' },
+                                            body: JSON.stringify({ email })
+                                        });
+                                        const data = await res.json();
+                                        alert(data.message);
+                                        if (res.ok) input.value = '';
+                                    } catch (err) {
+                                        alert('Failed to subscribe.');
+                                    }
+                                }}
+                            >
+                                SUBSCRIBE
+                            </button>
                         </div>
 
                         <div className={styles.infoBox}>

@@ -17,7 +17,7 @@ export default function Products() {
     const [products, setProducts] = useState(MOCK_PRODUCTS);
 
     useEffect(() => {
-        fetch('http://localhost:5000/api/products')
+        fetch('/api/products')
             .then(res => res.json())
             .then(data => {
                 if (Array.isArray(data) && data.length > 0) {

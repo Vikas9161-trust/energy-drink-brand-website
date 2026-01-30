@@ -35,7 +35,7 @@ export default function News() {
     const [newsItems, setNewsItems] = useState(MOCK_NEWS);
 
     useEffect(() => {
-        fetch('http://localhost:5000/api/news')
+        fetch('/api/news')
             .then(res => res.json())
             .then(data => {
                 if (Array.isArray(data) && data.length > 0) {
